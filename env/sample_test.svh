@@ -16,17 +16,19 @@ endfunction
 
 
 function void sample_test::build_phase(uvm_phase phase);
+   super.build_phase(phase);
 endfunction
 
 
-function void sample_test::connect_phase phase(uvm_phase phase);
+function void sample_test::connect_phase(uvm_phase phase);
+   super.connect_phase(phase);
 endfunction
 
 
 task sample_test::run_phase(uvm_phase phase);
-   super.main_phase(phase);
+   super.run_phase(phase);
    phase.raise_objection(this);
    #10;
-   #phase_drop_objection(this);
+   phase.drop_objection(this);
 endtask
 

@@ -18,11 +18,13 @@ endfunction
 
 
 function void env::build_phase(uvm_phase phase);
-   agenth = agent::type_id::create("agenth");
+   super.build_phase(phase);
+   agenth = agent::type_id::create("agenth", this);
 endfunction
 
 
-function void env::connect_phase phase(uvm_phase phase);
+function void env::connect_phase(uvm_phase phase);
+   super.connect_phase(phase);
 endfunction
 
 

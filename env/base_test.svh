@@ -18,17 +18,19 @@ endfunction
 
 
 function void base_test::build_phase(uvm_phase phase);
-   envh = env::type_id::create("envh");
+   super.build_phase(phase);
+   envh = env::type_id::create("envh", this);
 endfunction
 
 
-function void base_test::connect_phase phase(uvm_phase phase);
+function void base_test::connect_phase(uvm_phase phase);
+   super.connect_phase(phase);
 endfunction
 
 
 task base_test::run_phase(uvm_phase phase);
    phase.raise_objection(this);
    #10;
-   #phase_drop_objection(this);
+   phase.drop_objection(this);
 endtask
 

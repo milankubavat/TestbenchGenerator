@@ -19,7 +19,7 @@ function void monitor::build_phase(uvm_phase phase);
 endfunction
 
 
-function void monitor::connect_phase phase(uvm_phase phase);
+function void monitor::connect_phase(uvm_phase phase);
 endfunction
 
 

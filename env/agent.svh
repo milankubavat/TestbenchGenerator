@@ -2,7 +2,7 @@ class agent extends uvm_agent;
    `uvm_component_utils(agent)
 
    driver driverh;
-   seqr seqrh;
+   sequencer seqrh;
    monitor monitorh;
 
    extern function new(string name, uvm_component parent);
@@ -20,19 +20,21 @@ endfunction
 
 
 function void agent::build_phase(uvm_phase phase);
-   if(cfg.UVM_ACTIVE_PASSIVE == IS_ACTIVE)
+   super.build_phase(phase);
+   if (get_is_active() == UVM_ACTIVE)
    begin
-      driverh = agent::type_id::create("agenth");
-      seqrh = seqr::type_id::create("seqrh");
+      driverh = driver::type_id::create("driverh", this);
+      seqrh = sequencer::type_id::create("seqrh", this);
    end
 
-   monitorh = monitor::type_id::create("monitorh");
+   monitorh = monitor::type_id::create("monitorh", this);
 endfunction
 
 
-function void agent::connect_phase phase(uvm_phase phase);
-   if(cfg.UVM_ACTIVE_PASSIVE == IS_ACTIVE)
-      driverh.seq_item_port.connect(seqr.seq_item_export);
+function void agent::connect_phase(uvm_phase phase);
+   super.connect_phase(phase);
+   if (get_is_active() == UVM_ACTIVE)
+      driverh.seq_item_port.connect(seqrh.seq_item_export);
 endfunction
 
 

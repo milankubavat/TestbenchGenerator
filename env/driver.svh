@@ -19,7 +19,7 @@ function void driver::build_phase(uvm_phase phase);
 endfunction
 
 
-function void driver::connect_phase phase(uvm_phase phase);
+function void driver::connect_phase(uvm_phase phase);
 endfunction
 
 

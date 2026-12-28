@@ -4,6 +4,7 @@ package env_pkg;
    import uvm_pkg::*;
 
    
+   `include "transaction.svh"
    `include "monitor.svh"
    `include "driver.svh"
    `include "sequencer.svh"
