@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [master]
 
+permissions:
+  contents: read
+  security-events: write
+
 jobs:
   lint:
     name: svlang lint (base UVM templates)
@@ -30,4 +34,11 @@ jobs:
           echo "UVM_HOME=/tmp/svpp-uvm/share/uvm" >> "$GITHUB_ENV"
 
       - name: Lint TestbenchGenerator base UVM environment
-        run: svlang lint --strict-waivers --conformance
+        run: svlang lint --strict-waivers --conformance --sarif svlang-lint.sarif
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: svlang-lint.sarif
+          category: svlang-lint-tbgen

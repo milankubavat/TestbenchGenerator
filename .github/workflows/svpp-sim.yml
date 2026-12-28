@@ -1,0 +1,26 @@
+name: svpp-sim
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+jobs:
+  simulate:
+    name: SV++ UVM Simulation (base_test & sample_test)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install SV++ CLI (snap)
+        run: |
+          sudo snap install svpp
+          /snap/bin/svpp.cli --version
+
+      - name: Run base_test & sample_test on SV++
+        working-directory: env
+        run: |
+          /snap/bin/svpp.cli -uvm -f tb_svpp.f --top top +UVM_TESTNAME=base_test
+          /snap/bin/svpp.cli -uvm -f tb_svpp.f --top top +UVM_TESTNAME=sample_test
