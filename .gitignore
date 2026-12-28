@@ -1,0 +1,35 @@
+# macOS / Editor
+.DS_Store
+._*
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python & shelve / generator outputs
+__pycache__/
+*.py[cod]
+.venv/
+testbench
+testbench.db
+testbench.bak
+testbench.dat
+testbench.dir
+stats.txt
+
+# SV++ & EDA simulation artifacts
+*.vcd
+*.fst
+*.svppw
+*.svpp-session
+*.ckpt
+*.xml
+tr_db.log
+.svpp/
+sim_out/
+out/
+work/
+modelsim.ini
+transcript*
+*.wlf
+*.log
