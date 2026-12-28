@@ -1,8 +1,11 @@
 class transaction extends uvm_sequence_item;
-   `uvm_object_utils(transaction)
+  `uvm_object_utils(transaction)
 
-   function new(string name = "transaction");
-      super.new(name);
-   endfunction
+  extern function new(string name = "transaction");
 
-endclass
+endclass : transaction
+
+
+function transaction::new(string name = "transaction");
+  super.new(name);
+endfunction : new

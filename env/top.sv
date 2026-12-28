@@ -1,10 +1,12 @@
-module top;
-   `include "uvm_macros.svh"
-   import uvm_pkg::*;
-   import env_pkg::*;
-   import test_pkg::*;
+`timescale 1ns/1ps
 
-   initial begin
-      run_test();
-   end
-endmodule
+module top;
+
+  `include "uvm_macros.svh"
+  import uvm_pkg::*;
+
+  initial begin
+    run_test();
+  end
+
+endmodule : top

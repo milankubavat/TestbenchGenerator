@@ -1,0 +1,15 @@
+{
+  "auto_discover": false,
+  "default_target": "dv:base_env",
+  "targets": {
+    "dv:base_env": {
+      "kind": "dv",
+      "top": "top",
+      "sources": ["$UVM_HOME/uvm_pkg.sv"],
+      "filelists": ["env/tb_svpp.f"],
+      "include_dirs": ["$UVM_HOME"],
+      "defines": ["UVM_NO_DPI"],
+      "preset": "default"
+    }
+  }
+}
